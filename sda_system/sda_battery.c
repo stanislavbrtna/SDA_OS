@@ -22,28 +22,32 @@ SOFTWARE.
 
 #include "sda_battery.h"
 
-
 #ifndef SDA_BATT_MIN_VOLTAGE
-  #define SDA_BATT_MIN_VOLTAGE 3.3
+#define SDA_BATT_MIN_VOLTAGE 3.0
 #endif
 
 #ifndef SDA_BATT_MAX_VOLTAGE
-  #define SDA_BATT_MAX_VOLTAGE 4.0
+#define SDA_BATT_MAX_VOLTAGE 4.2
 #endif
 
+static float sigmoid(float v) { return 1.0f / (1.0f + expf(-10.5f * (v - 3.78f))); }
 
-static uint8_t get_batt_percent(float voltage) { 
-  if (voltage >= SDA_BATT_MAX_VOLTAGE) return 100;
-  if (voltage <= SDA_BATT_MIN_VOLTAGE) return 0;
+static uint8_t get_batt_percent(float voltage) {
+  if (voltage >= SDA_BATT_MAX_VOLTAGE)
+    return 100;
+  if (voltage <= SDA_BATT_MIN_VOLTAGE)
+    return 0;
 
-  float soc = 100.0f / (1.0f + expf(-10.5f * (voltage - 3.78f)));
+  float lo = sigmoid(SDA_BATT_MIN_VOLTAGE);
+  float hi = sigmoid(SDA_BATT_MAX_VOLTAGE);
+  float p = 100.0f * (sigmoid(voltage + 0.15) - lo) / (hi - lo);
 
-  if (soc > 100.0f) return 100;
-  if (soc < 0.0f) return 0;
-
-  return (uint8_t) soc;
+  if (p < 0.0f)
+    return 0;
+  if (p > 100.0f)
+    return 100;
+  return (uint8_t)p;
 }
-
 
 static void reload_batt_string(float voltage) {
   uint32_t temp;
@@ -56,15 +60,15 @@ static void reload_batt_string(float voltage) {
   svpSGlobal.battString[5] = 0;
 }
 
-
 static void reload_batt_percent(uint8_t percentage) {
   if (svpSGlobal.battPercentage > percentage) {
     if (svpSGlobal.battPercentage > 5) {
       svpSGlobal.battPercentage -= 5;
+    } else {
+      svpSGlobal.battPercentage = 0;
     }
   }
 }
-
 
 void sda_handle_battery_status() {
   float batteryVoltage;
