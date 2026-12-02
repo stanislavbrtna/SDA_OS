@@ -26,10 +26,18 @@ static uint8_t sic_pmc_enable;
 static uint16_t sic_pmc_color;
 
 // gets if file is p16 image
-uint8_t sda_get_if_p16(uint8_t *filename) { return sda_validate_extension(filename, (uint8_t *)"p16"); }
+uint8_t sda_get_if_p16(uint8_t *filename) {
+  return sda_validate_extension(filename, (uint8_t *)"p16");
+}
 
 // gets if file is ppm image
-uint8_t sda_get_if_ppm(uint8_t *filename) { return sda_validate_extension(filename, (uint8_t *)"ppm"); }
+uint8_t sda_get_if_ppm(uint8_t *filename) {
+  return sda_validate_extension(filename, (uint8_t *)"ppm");
+}
+
+uint8_t sda_get_if_jpg(uint8_t *filename) {
+  return sda_validate_extension(filename, (uint8_t *)"jpg");
+}
 
 int8_t sda_get_if_sic(uint8_t *filename) {
   if (filename[0] == 2) {
@@ -93,6 +101,11 @@ void sda_img_draw(int16_t x, int16_t y, int16_t scale_w, int16_t scale_h, uint8_
     return;
   }
 
+  if (sda_get_if_jpg(filename)) {
+    sda_draw_jpg(x, y, scale_w, filename);
+    return;
+  }
+
   printf("%s: %s image type not supported!\n", __FUNCTION__, filename);
 }
 
@@ -107,6 +120,13 @@ uint16_t sda_img_get_width(uint8_t *filename) {
 
   if (sda_get_if_sic(filename)) {
     return sda_sic_get_width(filename);
+  }
+
+  if (sda_get_if_jpg(filename)) {
+    uint16_t w = 0;
+    uint16_t h = 0;
+    sda_jpg_get_wh(filename, &w, &h);
+    return w;
   }
 
   printf("%s: %s image type not supported!\n", __FUNCTION__, filename);
@@ -124,6 +144,13 @@ uint16_t sda_img_get_height(uint8_t *filename) {
 
   if (sda_get_if_sic(filename)) {
     return sda_sic_get_height(filename);
+  }
+
+  if (sda_get_if_jpg(filename)) {
+    uint16_t w = 0;
+    uint16_t h = 0;
+    sda_jpg_get_wh(filename, &w, &h);
+    return h;
   }
 
   printf("%s: %s image type not supported!\n", __FUNCTION__, filename);

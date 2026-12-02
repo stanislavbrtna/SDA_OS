@@ -2380,9 +2380,16 @@ Clears draw area with given color
 
 Return: None
 #### P16 image tools
-##### Draws P16 image
+##### Draws image
     sys.ds.drawImage([num]x, [num]y, [num]scale_w, [num]scale_h, [str]name);
-Draws p16 image from the working directory. Supports upscaling, and downscaling.
+Draws image in supported format from the working directory.
+For selected formats supports upscaling, and downscaling.
+
+Supported formats:
+|  Format      |   PPM     |   P16   |   JPEG                 |   SIC   |
+|      ---     |   ---     |   ---   |   ---                  |   ---   |
+|  Extension   |  .ppm     |  .p16   |   .jpg                 |   .sic  |
+|  Scaling     |   up      |   yes   |    only proportional   |   no    |
 
 Scale table:
 
@@ -2397,14 +2404,14 @@ Scale table:
 |     n        |    n*x     |
 
 Return: None
-##### Get P16 image width
+##### Get image width
     sys.ds.getImageW([str]name);
-Gets width of given p16 file.
+Gets width of given image file.
 
 Return: [num] width (px)
-##### Get P16 image height
+##### Get image height
     sys.ds.getImageH([str]name);
-Gets height of given p16 file.
+Gets height of given image file.
 
 Return: [num] height (px)
 ##### Draws PPM

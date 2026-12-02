@@ -456,9 +456,16 @@ uint8_t svsDirectSWrap(varRetVal *result, argStruct *argS, svsVM *s){
 
   //#!#### P16 image tools
 
-  //#!##### Draws P16 image
+  //#!##### Draws image
   //#!    sys.ds.drawImage([num]x, [num]y, [num]scale_w, [num]scale_h, [str]name);
-  //#!Draws p16 image from the working directory. Supports upscaling, and downscaling.
+  //#!Draws image in supported format from the working directory.
+  //#!For selected formats supports upscaling, and downscaling.
+  //#!
+  //#!Supported formats:
+  //#!|  Format      |   PPM     |   P16   |   JPEG                 |   SIC   |
+  //#!|      ---     |   ---     |   ---   |   ---                  |   ---   |
+  //#!|  Extension   |  .ppm     |  .p16   |   .jpg                 |   .sic  |
+  //#!|  Scaling     |   up      |   yes   |    only proportional   |   no    |
   //#!
   //#!Scale table:
   //#!
@@ -490,7 +497,7 @@ uint8_t svsDirectSWrap(varRetVal *result, argStruct *argS, svsVM *s){
 #ifdef PPM_SUPPORT_ENABLED
     IRQ_BLOCK
 
-    sda_draw_p16_scaled(
+    sda_img_draw(
       x1 + (int16_t)argS->arg[1].val_s,
       y1 + (int16_t) argS->arg[2].val_s,
       (int16_t) argS->arg[3].val_s,
@@ -502,9 +509,9 @@ uint8_t svsDirectSWrap(varRetVal *result, argStruct *argS, svsVM *s){
     return 1;
   }
 
-  //#!##### Get P16 image width
+  //#!##### Get image width
   //#!    sys.ds.getImageW([str]name);
-  //#!Gets width of given p16 file.
+  //#!Gets width of given image file.
   //#!
   //#!Return: [num] width (px)
   if (sysFuncMatch(argS->callId, "getImageW", s)) {
@@ -514,14 +521,14 @@ uint8_t svsDirectSWrap(varRetVal *result, argStruct *argS, svsVM *s){
       return 0;
     }
 
-    result->value.val_s  = sda_p16_get_width(s->stringField + argS->arg[1].val_str);
+    result->value.val_s  = sda_img_get_width(s->stringField + argS->arg[1].val_str);
     result->type = SVS_TYPE_NUM;
     return 1;
   }
 
-  //#!##### Get P16 image height
+  //#!##### Get image height
   //#!    sys.ds.getImageH([str]name);
-  //#!Gets height of given p16 file.
+  //#!Gets height of given image file.
   //#!
   //#!Return: [num] height (px)
   if (sysFuncMatch(argS->callId, "getImageH", s)) {
@@ -531,7 +538,7 @@ uint8_t svsDirectSWrap(varRetVal *result, argStruct *argS, svsVM *s){
       return 0;
     }
 
-    result->value.val_s  = sda_p16_get_height(s->stringField + argS->arg[1].val_str);
+    result->value.val_s  = sda_img_get_height(s->stringField + argS->arg[1].val_str);
     result->type = SVS_TYPE_NUM;
     return 1;
   }
