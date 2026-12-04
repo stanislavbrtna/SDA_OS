@@ -8,6 +8,7 @@ typedef struct {
   int16_t y;
   int16_t scale;
 } JpegDevice;
+#endif
 
 __attribute__((section(".strdata"), used))
 static union {
