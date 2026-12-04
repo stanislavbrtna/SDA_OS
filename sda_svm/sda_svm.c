@@ -28,14 +28,14 @@ SOFTWARE.
 
 // svs VM
 
-#ifdef STM32H743xx
+#if defined(STM32F407xx) || defined(STM32H743xx)
 __attribute__((section(".strdata"), used))
 #endif
 svsVM svm;
 
 sdaSvmMetadata svmMeta;
 
-#ifdef STM32H743xx
+#if defined(STM32F407xx) || defined(STM32H743xx)
 __attribute__((section(".strdata"), used))
 #endif
 uint8_t svmStrings[STRING_FIELD_L];
