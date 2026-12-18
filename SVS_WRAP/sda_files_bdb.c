@@ -704,6 +704,7 @@ uint8_t sda_fs_bdb_wrapper(varRetVal *result, argStruct *argS, svsVM *s) {
         return 1;
       } else {
         errSoft("sys.fs.db.getEntry: Read failed.", s);
+        printf("sys.fs.db.getEntry: (str) Read failed column: %s\n", s->stringField+argS->arg[1].val_str);
         return 0;
       }
     } else if (entryType == SVS_TYPE_NUM) {
@@ -712,13 +713,14 @@ uint8_t sda_fs_bdb_wrapper(varRetVal *result, argStruct *argS, svsVM *s) {
         result->value.val_s = val;
       } else {
         errSoft("sys.fs.db.getEntry: Read failed.", s);
+        printf("sys.fs.db.getEntry: (num) Read failed column: %s\n", s->stringField+argS->arg[1].val_str);
         return 0;
       }
       result->type = SVS_TYPE_NUM;
       return 1;
     }
-    printf("type: %u\n", entryType);
     errSoft("sys.fs.db.getEntry: Read failed, unrecognized type.", s);
+    printf("sys.fs.db.getEntry: (str) Read failed: unrecognized type: %u column: %s\n", entryType, s->stringField+argS->arg[1].val_str);
     return 0;
   }
 
