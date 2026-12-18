@@ -19,6 +19,7 @@
 #define SCR_LCD_CALIB                                 (uint8_t*)"Touch calibration"
 #define SCR_DISPLAY_SHDN_TIME                         (uint8_t*)"Display shutdown time:"
 #define SCR_BACKLIGHT                                 (uint8_t*)"Backlight:"
+#define SCR_BACKLIGHT_AUTO                            (uint8_t*)"Automatic backlight"
 #define SCR_STORE                                     (uint8_t*)"Store"
 #define SCR_COLOR_SETTINGS_SCREEN                     (uint8_t*)"Color settings:"
 

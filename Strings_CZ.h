@@ -19,6 +19,7 @@
 #define SCR_LCD_CALIB                 (uint8_t *)"Kalibrace"
 #define SCR_DISPLAY_SHDN_TIME         (uint8_t *)"Displej se vypne za:"
 #define SCR_BACKLIGHT                 (uint8_t *)"Podsvícení:"
+#define SCR_BACKLIGHT_AUTO            (uint8_t *)"Automatické podsvícení"
 #define SCR_STORE                     (uint8_t *)"Uložit"
 #define SCR_COLOR_SETTINGS_SCREEN     (uint8_t *)"Nastavení barev:"
 

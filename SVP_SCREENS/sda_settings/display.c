@@ -34,6 +34,9 @@ uint16_t sda_settings_display_screen(uint8_t init) {
   static uint16_t optLcdCalib;
   static uint16_t optLcdBacklight;
   static uint16_t optColScr;
+#ifdef SDA_FEATURE_AMB_LIGHT_SENS
+  static uint16_t autoBlEnabled;
+#endif
 
   if (init == 1) {
 
@@ -65,11 +68,19 @@ uint16_t sda_settings_display_screen(uint8_t init) {
     optLcdBacklight = gr2_add_slider_h(
         1, 9, 9, 10, 255 - MIN_BACKLIGHT_VALUE, svpSGlobal.lcdBacklight, optLcdScr, &sda_sys_con);
 
+#ifdef SDA_FEATURE_AMB_LIGHT_SENS
+    autoBlEnabled = gr2_add_checkbox(1, 10, 9, 11, SCR_BACKLIGHT_AUTO, optLcdScr, &sda_sys_con);
+    gr2_set_value(autoBlEnabled, svpSGlobal.autoBacklight, &sda_sys_con);
+#endif
+
     return optLcdScr;
   }
 
   if (init == 2) {
     gr2_set_value(optLcdBacklight, svpSGlobal.lcdBacklight - MIN_BACKLIGHT_VALUE, &sda_sys_con);
+#ifdef SDA_FEATURE_AMB_LIGHT_SENS
+    gr2_set_value(autoBlEnabled, svpSGlobal.autoBacklight, &sda_sys_con);
+#endif
     return 0;
   }
 
@@ -127,7 +138,11 @@ uint16_t sda_settings_display_screen(uint8_t init) {
       svpSGlobal.lcdBacklight - MIN_BACKLIGHT_VALUE) {
     gr2_set_value(optLcdBacklight, svpSGlobal.lcdBacklight - MIN_BACKLIGHT_VALUE, &sda_sys_con);
   }
-
+#ifdef SDA_FEATURE_AMB_LIGHT_SENS
+  if (gr2_clicked(autoBlEnabled, &sda_sys_con)) {
+    svpSGlobal.autoBacklight = (uint8_t)gr2_get_value(autoBlEnabled, &sda_sys_con);
+  }
+#endif
   return 0;
 }
 
