@@ -72,8 +72,10 @@ void sda_set_device_lock(uint8_t locked);
 
 uint32_t sda_get_log_volume(uint16_t vol);
 
-void sda_set_volume(uint16_t vol);
+void sda_set_volume(uint16_t vol, sdaPCMOutputType out);
+void sda_set_volume_notif(uint16_t vol, sdaPCMOutputType out);
 uint16_t sda_get_volume();
+uint16_t sda_get_volume_notif();
 void sda_set_pcm_output_type(sdaPCMOutputType t);
-
+void sda_apply_media_volume(sdaPCMOutputType t, uint8_t mediaType);
 #endif

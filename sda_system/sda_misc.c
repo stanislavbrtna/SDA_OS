@@ -380,21 +380,37 @@ uint32_t sda_get_log_volume(uint16_t vol) {
   return (uint16_t) ((float)min * pow((float)max / (float)min, t));
 }
 
-void sda_set_volume(uint16_t vol) {
-  if(svpSGlobal.outputPCM == SPEAKER) {
+void sda_set_volume(uint16_t vol, sdaPCMOutputType out) {
+  if(out == SPEAKER) {
     svpSGlobal.volumeSpeaker = vol;
   } else {
     svpSGlobal.volumeHeadphones = vol;
   }
+
   if(svpSGlobal.mute == 0) {
     svp_set_volume(sda_get_log_volume(vol));
   } else {
     svp_set_volume(0);
   }
-  
+}
+
+void sda_set_volume_notif(uint16_t vol, sdaPCMOutputType out) {
+  if(out == SPEAKER) {
+    svpSGlobal.volumeSpeakerNotif = vol;
+  } else {
+    svpSGlobal.volumeHeadphonesNotif = vol;
+  }
 }
 
 uint16_t sda_get_volume() {
+  if(svpSGlobal.outputPCM == SPEAKER) {
+    return svpSGlobal.volumeSpeaker;
+  } else {
+    return svpSGlobal.volumeHeadphones;
+  }
+}
+
+uint16_t sda_get_volume_notif() {
   if(svpSGlobal.outputPCM == SPEAKER) {
     return svpSGlobal.volumeSpeaker;
   } else {
@@ -409,4 +425,29 @@ void sda_set_pcm_output_type(sdaPCMOutputType t) {
   } else {
     svp_set_volume(0);
   }
+}
+
+void sda_apply_media_volume(sdaPCMOutputType t, uint8_t mediaType) {
+  uint16_t val = 0;
+
+  if(svpSGlobal.mute == 1) {
+    svp_set_volume(0);
+    return;
+  }
+
+  if(t == HEADPHONES) {
+    if(mediaType == 0) {
+      val = svpSGlobal.volumeHeadphones;
+    } else {
+      val = svpSGlobal.volumeHeadphonesNotif;
+    }
+  } else {
+    if(mediaType == 0) {
+      val = svpSGlobal.volumeSpeaker;
+    } else {
+      val = svpSGlobal.volumeSpeakerNotif;
+    }
+  }
+
+  svp_set_volume(val);
 }

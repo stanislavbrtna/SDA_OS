@@ -29,40 +29,62 @@ uint8_t sda_os_sound_wrapper(varRetVal *result, argStruct *argS, svsVM *s) {
   //#!#### Sound
 
   //#!##### Beep the speaker
-  //#!    sys.snd.beep();
-  //#!Initiates system beep.
+  //#!    sys.snd.beep([[num] optional_media_type]);
+  //#!Initiates system beep. Sound of this function is threated as a notificastion,
+  //#!unless media type is specified.
   //#!
   //#!Return: None
    if (sysFuncMatch(argS->callId, "beep", s)) {
-
-    if(sysExecTypeCheck(argS, argType, 0, s)) {
-      return 0;
+    argType[1] = SVS_TYPE_NUM;
+    uint8_t media_type = SDA_MEDIA_TYPE_NOTIF;
+    if(argS->usedup == 0) {
+      if(sysExecTypeCheck(argS, argType, 0, s)) {
+        return 0;
+      }
+    } else {
+      if(sysExecTypeCheck(argS, argType, 1, s)) {
+        return 0;
+      }
+      media_type = argS->arg[1].val_u;
     }
-    svp_beep();
+
+    svp_beep(media_type);
     return 1;
   }
 
   //#!##### Beep the speaker with callback
-  //#!    sys.snd.beepC([num] frequency_hz, [num] duration_ms, [str] callback);
+  //#!    sys.snd.beepC([num] frequency_hz, [num] duration_ms, [str] callback, [[num] optional_media_type]);
   //#!Makes sound of given frequency and duration, calls given callback afterwards.
   //#!Internally calls sys.snd.beepTime and sys.snd.beepFreq, so calling sys.snd.beep();
   //#!will produce tone with frequency nad duration of last sys.snd.beepC call.
   //#!If 0 is given as frequency_hz, only callback will be performed afrer given duration.
   //#!If empty string is passed as callback, no callback will be performed. 
   //#!
+  //#!All beeps are treated as a notification sounds, unless media type is passed (0 - media, 1 - notification).
+  //#!
   //#!Return: None
    if (sysFuncMatch(argS->callId, "beepC", s)) {
     argType[1] = SVS_TYPE_NUM;
     argType[2] = SVS_TYPE_NUM;
     argType[3] = SVS_TYPE_STR;
+    argType[4] = SVS_TYPE_NUM;
 
-    if(sysExecTypeCheck(argS, argType, 3, s)) {
-      return 0;
+    uint8_t media_type = SDA_MEDIA_TYPE_NOTIF;
+    if(argS->usedup == 3) {
+      if(sysExecTypeCheck(argS, argType, 3, s)) {
+        return 0;
+      }
+    } else {
+      if(sysExecTypeCheck(argS, argType, 4, s)) {
+        return 0;
+      }
+      media_type = argS->arg[4].val_u;
     }
+
     if(argS->arg[1].val_u != 0) {
       svp_beep_set_pf(argS->arg[1].val_u);
       svp_beep_set_t(argS->arg[2].val_u);
-      svp_beep();
+      svp_beep(media_type);
     }
     svmBeepSetCallback(s->stringField + argS->arg[3].val_str, argS->arg[2].val_u);
     return 1;

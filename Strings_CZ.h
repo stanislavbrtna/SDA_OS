@@ -93,6 +93,8 @@
 #define OVRL_COPY_CUT                 (uint8_t *)"Vyjmout"
 #define OVRL_COPY_PASTE               (uint8_t *)"Vložit"
 #define OVRL_DC_FMT                   (uint8_t *)"Fmt"
+#define OVRL_SND_MEDIA                (uint8_t *)"Média:"
+#define OVRL_SND_NOTIFICATIONS        (uint8_t *)"Upozornění:"
 
 #define ASCR_CARD_ERROR               (uint8_t *)"Chyba Karty"
 #define ASCR_FILE_MISSING             (uint8_t *)"Soubor Nenalezen"

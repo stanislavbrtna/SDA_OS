@@ -72,6 +72,8 @@ void sda_load_config() {
   // pcm volume
   svpSGlobal.volumeSpeaker = sda_conf_key_read_i32(&conffile, (uint8_t *)"pcm_vol", MAX_PCM_VOLUME_VALUE/2);
   svpSGlobal.volumeHeadphones = sda_conf_key_read_i32(&conffile, (uint8_t *)"pcm_phones", MAX_PCM_VOLUME_VALUE/2);
+  svpSGlobal.volumeSpeakerNotif = sda_conf_key_read_i32(&conffile, (uint8_t *)"pcm_vol_n", MAX_PCM_VOLUME_VALUE/2);
+  svpSGlobal.volumeHeadphonesNotif = sda_conf_key_read_i32(&conffile, (uint8_t *)"pcm_phones_n", MAX_PCM_VOLUME_VALUE/2);
   svp_set_volume(sda_get_log_volume(svpSGlobal.volumeSpeaker));
 
   // auto backlight
@@ -202,6 +204,9 @@ void sda_store_pcm_config() {
   if(sda_settings_switch_to_main(&conffile, dirbuf)) return;
   sda_conf_key_write_i32(&conffile, (uint8_t *)"pcm_vol", svpSGlobal.volumeSpeaker);
   sda_conf_key_write_i32(&conffile, (uint8_t *)"pcm_phones", svpSGlobal.volumeHeadphones);
+
+  sda_conf_key_write_i32(&conffile, (uint8_t *)"pcm_vol_n", svpSGlobal.volumeSpeakerNotif);
+  sda_conf_key_write_i32(&conffile, (uint8_t *)"pcm_phones_n", svpSGlobal.volumeHeadphonesNotif);
   sda_conf_close(&conffile);
   svp_chdir(dirbuf);
 #endif

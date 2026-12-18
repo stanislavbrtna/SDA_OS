@@ -89,6 +89,8 @@ typedef struct {
   volatile uint8_t          haptics;
   volatile uint16_t         volumeSpeaker;
   volatile uint16_t         volumeHeadphones;
+  volatile uint16_t         volumeSpeakerNotif;
+  volatile uint16_t         volumeHeadphonesNotif;
   volatile sdaPCMOutputType outputPCM;
 
   // Keyboard, clipboard, text input method

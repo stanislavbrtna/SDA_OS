@@ -242,7 +242,7 @@ uint8_t sda_os_media_wrapper(varRetVal *result, argStruct *argS, svsVM *s) {
       return 0;
     }
 
-    sda_set_volume(argS->arg[1].val_u);
+    sda_set_volume(argS->arg[1].val_u, svpSGlobal.outputPCM);
 
     result->value.val_u = 0;
     result->type = SVS_TYPE_NUM;

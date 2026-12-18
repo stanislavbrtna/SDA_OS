@@ -29,9 +29,24 @@ SOFTWARE.
 #define SDA_MEDIA_STOPPED 3
 #define SDA_MEDIA_FINISHED 4
 
+#define SDA_MEDIA_TYPE_MEDIA 0
+#define SDA_MEDIA_TYPE_NOTIF 1
+
+#define SDA_MEDIA_COUNT 5
+
 #include "../SDA_OS.h"
 
+typedef struct {
+  uint32_t mediaId;
+  uint8_t status;
+  uint8_t mediaType; // TODO: Enum?
+  uint8_t valid;
+  uint8_t pauseOnOutputChange;
+} sdaMedia;
+
+
 uint32_t  sda_media_play(uint8_t* fname);
+uint32_t  sda_media_play_type(uint8_t *fname, uint8_t type);
 uint8_t   sda_media_stop(uint32_t fid);
 uint8_t   sda_media_seek(uint32_t seek_s, uint32_t fid);
 uint32_t  sda_media_getPos(uint32_t fid);
@@ -39,7 +54,8 @@ uint8_t   sda_media_pause(uint8_t pause_on, uint32_t fid);
 uint32_t  sda_media_get();
 uint8_t   sda_media_getStatus(uint32_t fid);
 
-// internal callback
-void sda_media_finished_cb();
+// internal callbacks
+void sda_media_finished_cb(uint32_t mediaId);
+void sda_media_abort_cb(uint32_t mediaId);
 
 #endif

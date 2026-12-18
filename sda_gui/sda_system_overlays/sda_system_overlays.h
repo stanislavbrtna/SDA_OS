@@ -110,4 +110,9 @@ void sda_mm_overlay_init();
 void sda_mm_destructor();
 uint8_t sda_mm_overlay_shown();
 
+// Volume overlay (only when pcm output is enabled)
+uint16_t volume_overlay_init();
+uint8_t volume_overlay_shown();
+void volume_overlay_update();
+
 #endif
