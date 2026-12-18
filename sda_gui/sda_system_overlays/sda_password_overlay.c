@@ -29,7 +29,7 @@ static uint16_t passInput;
 static uint8_t  passInputStr[33];
 static uint16_t passButton;
 static uint16_t passMessage;
-static uint16_t okButton;
+static uint16_t btnOk;
 static uint16_t cancelButton;
 static uint16_t setupButton;
 static uint16_t povId;
@@ -65,10 +65,10 @@ uint16_t password_overlay_init() {
   setupButton = gr2_add_button(2, 7, 5, 2, OVRL_SETUP_PASSWORD, screen, &sda_sys_con);
   gr2_set_visible(setupButton, 0, &sda_sys_con);
 
-  okButton = gr2_add_button(5, 10, 2, 2, OVRL_OK, screen, &sda_sys_con);
+  btnOk = gr2_add_button(5, 10, 2, 2, OVRL_OK, screen, &sda_sys_con);
   cancelButton = gr2_add_button(2, 10, 2, 2, OVRL_CANCEL, screen, &sda_sys_con);
 
-  gr2_text_set_align(okButton, GR2_ALIGN_CENTER, &sda_sys_con);
+  gr2_text_set_align(btnOk, GR2_ALIGN_CENTER, &sda_sys_con);
   gr2_text_set_align(cancelButton, GR2_ALIGN_CENTER, &sda_sys_con);
 
   povId = setOverlayScreen(screen, &sda_sys_con);
@@ -83,13 +83,13 @@ uint16_t password_overlay_init() {
     gr2_text_deactivate(&sda_sys_con);
     kbdInit = 7;
     gr2_set_grayout(passInput, 1, &sda_sys_con);
-    gr2_set_grayout(okButton, 1, &sda_sys_con);
+    gr2_set_grayout(btnOk, 1, &sda_sys_con);
     gr2_set_grayout(passButton, 1, &sda_sys_con);
     gr2_text_set_pwd(passInput, 0, &sda_sys_con);
     gr2_set_str(passInput, OVRL_SEC_NOT_SET_UP, &sda_sys_con);
     gr2_set_visible(setupButton, 1, &sda_sys_con);
   } else {
-    gr2_set_y1(okButton, 8, &sda_sys_con);
+    gr2_set_y1(btnOk, 8, &sda_sys_con);
     gr2_set_y1(cancelButton, 8, &sda_sys_con);
     setOverlayY2(288 - 28);
   }
@@ -118,7 +118,7 @@ void password_overlay_update(uint16_t ovId) {
   svp_input_handler(passInputStr, 32, passInput);
 
   if(sda_kbd_input_ret_detect(passInputStr, 32) == 1) {
-    gr2_set_event(okButton, EV_RELEASED, &sda_sys_con);
+    gr2_set_event(btnOk, EV_RELEASED, &sda_sys_con);
   }
 
   if (gr2_clicked(passButton, &sda_sys_con)) {
@@ -133,7 +133,7 @@ void password_overlay_update(uint16_t ovId) {
     return;
   }
 
-  if (gr2_get_event(okButton, &sda_sys_con) == EV_RELEASED) {
+  if (gr2_get_event(btnOk, &sda_sys_con) == EV_RELEASED) {
     if (sda_crypto_unlock(passInputStr)) {
       gr2_set_visible(passMessage, 1, &sda_sys_con);
       svpSGlobal.unlockCounter++;
