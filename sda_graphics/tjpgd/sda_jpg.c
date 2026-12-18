@@ -1,16 +1,16 @@
 #include "sda_jpg.h"
 #include "tjpgd.h"
 
-#if defined(STM32F407xx) || defined(STM32H743xx)
 typedef struct {
   svp_file *file;
   int16_t x;
   int16_t y;
   int16_t scale;
 } JpegDevice;
-#endif
 
+#if defined(STM32F407xx) || defined(STM32H743xx)
 __attribute__((section(".strdata"), used))
+#endif
 static union {
   uint32_t align; //?? 32 bit align
   uint8_t bytes[4096];
