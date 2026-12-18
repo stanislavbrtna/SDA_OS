@@ -28,7 +28,7 @@ static uint16_t screen;
 // static uint16_t passInput;
 static uint8_t pinInputStr[33];
 static uint16_t keypadButtons[12];
-static uint16_t okButton;
+static uint16_t btnOk;
 static uint16_t cancelButton;
 static uint16_t povId;
 static uint16_t povDone;
@@ -81,10 +81,10 @@ uint16_t pin_overlay_init(uint8_t onlyGet) {
     }
   }
 
-  okButton = gr2_add_button(4, 19, 3, 2, OVRL_OK, screen, &sda_sys_con);
+  btnOk = gr2_add_button(4, 19, 3, 2, OVRL_OK, screen, &sda_sys_con);
   cancelButton = gr2_add_button(1, 19, 2, 2, OVRL_CANCEL, screen, &sda_sys_con);
 
-  gr2_text_set_align(okButton, GR2_ALIGN_CENTER, &sda_sys_con);
+  gr2_text_set_align(btnOk, GR2_ALIGN_CENTER, &sda_sys_con);
   gr2_text_set_align(cancelButton, GR2_ALIGN_CENTER, &sda_sys_con);
 
   povId = setOverlayScreen(screen, &sda_sys_con);
@@ -94,7 +94,7 @@ uint16_t pin_overlay_init(uint8_t onlyGet) {
   setOverlayY2(288 + 64 + 64 + 16);
 
   if (sda_crypto_get_if_set_up() == 0) {
-    gr2_set_grayout(okButton, 1, &sda_sys_con);
+    gr2_set_grayout(btnOk, 1, &sda_sys_con);
   }
 
   povDone = 0;
@@ -116,7 +116,7 @@ void pin_overlay_update(uint16_t ovId) {
     return;
   }
 
-  if (gr2_get_event(okButton, &sda_sys_con) == EV_RELEASED) {
+  if (gr2_get_event(btnOk, &sda_sys_con) == EV_RELEASED) {
     if (povOnlyGet) {
       destroyOverlay();
       povDone = 3;
