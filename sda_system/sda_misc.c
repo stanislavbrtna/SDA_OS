@@ -387,6 +387,10 @@ void sda_set_volume(uint16_t vol, sdaPCMOutputType out) {
     svpSGlobal.volumeHeadphones = vol;
   }
 
+  if(out != svpSGlobal.outputPCM) {
+    return;
+  }
+
   if(svpSGlobal.mute == 0) {
     svp_set_volume(sda_get_log_volume(vol));
   } else {
