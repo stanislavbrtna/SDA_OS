@@ -53,6 +53,8 @@ uint32_t  sda_media_getPos(uint32_t fid);
 uint8_t   sda_media_pause(uint8_t pause_on, uint32_t fid);
 uint32_t  sda_media_get();
 uint8_t   sda_media_getStatus(uint32_t fid);
+uint8_t   sda_media_setStatus(uint32_t fid, uint8_t status);
+uint8_t   sda_media_getType(uint32_t fid);
 
 // internal callbacks
 void sda_media_finished_cb(uint32_t mediaId);
