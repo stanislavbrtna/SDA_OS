@@ -434,24 +434,24 @@ void sda_set_pcm_output_type(sdaPCMOutputType t) {
 void sda_apply_media_volume(sdaPCMOutputType t, uint8_t mediaType) {
   uint16_t val = 0;
 
-  if(svpSGlobal.mute == 1) {
+  if (svpSGlobal.mute == 1) {
     svp_set_volume(0);
     return;
   }
 
   if(t == HEADPHONES) {
-    if(mediaType == 0) {
+    if(mediaType == SDA_MEDIA_TYPE_MEDIA) {
       val = svpSGlobal.volumeHeadphones;
     } else {
       val = svpSGlobal.volumeHeadphonesNotif;
     }
   } else {
-    if(mediaType == 0) {
+    if(mediaType == SDA_MEDIA_TYPE_MEDIA) {
       val = svpSGlobal.volumeSpeaker;
     } else {
       val = svpSGlobal.volumeSpeakerNotif;
     }
   }
 
-  svp_set_volume(val);
+  svp_set_volume(sda_get_log_volume(val));
 }
