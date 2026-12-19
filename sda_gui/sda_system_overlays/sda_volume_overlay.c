@@ -96,7 +96,7 @@ uint16_t volume_overlay_init() {
 }
 
 uint8_t volume_overlay_shown() {
-  if (povId == getOverlayId()) {
+  if (povId == getOverlayId() && povId != 0) {
     return 1;
   }
 
