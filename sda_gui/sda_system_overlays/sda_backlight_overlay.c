@@ -200,21 +200,20 @@ static uint16_t pwrBtn;
 static uint8_t perfTextStr[32];
 
 static void moveButtons(int16_t val) {
-  gr2_set_y1(soundEnable, gr2_get_y1(soundEnable, &sda_sys_con) + val, &sda_sys_con);
-
+  
 #ifdef SDA_FEATURE_NOTIF_VIBRO
   gr2_set_y1(hapticEnable, gr2_get_y1(hapticEnable, &sda_sys_con) + val, &sda_sys_con);
   gr2_set_y2(hapticEnable, gr2_get_y2(hapticEnable, &sda_sys_con) + val, &sda_sys_con);
 #endif
 
-#ifdef SDA_FEATURE_AMB_LIGHT_SENS
-  gr2_set_y1(autoBlEnable, gr2_get_y1(autoBlEnable, &sda_sys_con) + val, &sda_sys_con);
-  gr2_set_y2(autoBlEnable, gr2_get_y2(autoBlEnable, &sda_sys_con) + val, &sda_sys_con);
-#endif
+  gr2_set_y1(soundEnable, gr2_get_y1(soundEnable, &sda_sys_con) + val, &sda_sys_con);
+  gr2_set_y2(soundEnable, gr2_get_y2(soundEnable, &sda_sys_con) + val, &sda_sys_con);
 
   gr2_set_y1(backlightOk, gr2_get_y1(backlightOk, &sda_sys_con) + val, &sda_sys_con);
-  gr2_set_y2(soundEnable, gr2_get_y2(soundEnable, &sda_sys_con) + val, &sda_sys_con);
   gr2_set_y2(backlightOk, gr2_get_y2(backlightOk, &sda_sys_con) + val, &sda_sys_con);
+
+  gr2_set_y1(pwrBtn, gr2_get_y1(pwrBtn, &sda_sys_con) + val, &sda_sys_con);
+  gr2_set_y2(pwrBtn, gr2_get_y2(pwrBtn, &sda_sys_con) + val, &sda_sys_con);
 }
 
 static void setVolIcon() {
