@@ -115,4 +115,9 @@ uint16_t volume_overlay_init();
 uint8_t volume_overlay_shown();
 void volume_overlay_update();
 
+// shutdown overlay
+uint16_t shutdown_overlay_init();
+uint8_t shutdown_overlay_shown();
+void shutdown_overlay_update();
+
 #endif

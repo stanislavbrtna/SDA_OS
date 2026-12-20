@@ -200,7 +200,7 @@ static uint16_t pwrBtn;
 static uint8_t perfTextStr[32];
 
 static void moveButtons(int16_t val) {
-  
+
 #ifdef SDA_FEATURE_NOTIF_VIBRO
   gr2_set_y1(hapticEnable, gr2_get_y1(hapticEnable, &sda_sys_con) + val, &sda_sys_con);
   gr2_set_y2(hapticEnable, gr2_get_y2(hapticEnable, &sda_sys_con) + val, &sda_sys_con);
@@ -540,6 +540,11 @@ int16_t batt_overlay_handle(uint8_t init) {
   }
   gr2_set_event(autoBlEnable, EV_NONE, &sda_sys_con);
 #endif
+
+  if (gr2_clicked(pwrBtn, &sda_sys_con)) {
+    shutdown_overlay_init();
+    return;
+  }
 
   sda_screen_button_handler(batt_overlay, backlightOk, &sda_sys_con);
 

@@ -122,6 +122,9 @@ uint8_t svp_getLcdCalibrationFlag();
 uint8_t sda_card_inserted();
 void    sda_set_perf_mode(sdaPwrModeType mode);
 
+void    sda_reboot();
+void    sda_shutdown();
+
 // [HW] RTC Backup registers
 void    rtc_write_password(uint8_t *pwd);
 uint8_t rtc_read_password(uint8_t *pwd);

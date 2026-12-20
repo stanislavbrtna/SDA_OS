@@ -62,6 +62,12 @@ uint8_t *sdaFeatureSet[] = {
 #ifdef SDA_FEATURE_FREQ_SCALING
   "FREQ_SCALING",
 #endif
+#ifdef SDA_FEATURE_DEVICE_OPTIONS
+  "DEV_OPTIONS",
+#endif
+#ifdef SDA_FEATURE_SHUTDOWN
+  "SHUTDOWN",
+#endif
   "end"
 };
 

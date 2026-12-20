@@ -49,6 +49,7 @@ void sda_system_overlays_handler() {
   sda_auth_overlay_handle();
   sda_clipboard_overlay_update();
   volume_overlay_update();
+  shutdown_overlay_update();
 }
 
 uint8_t sda_os_overlay_visible() {
@@ -70,6 +71,8 @@ uint8_t sda_os_overlay_visible() {
   if (sda_ql_overlay_shown())
     return 1;
   if (volume_overlay_shown())
+    return 1;
+  if (shutdown_overlay_shown())
     return 1;
   return 0;
 }
