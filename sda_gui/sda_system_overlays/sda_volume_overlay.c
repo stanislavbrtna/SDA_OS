@@ -26,7 +26,7 @@ extern gr2context sda_sys_con;
 
 extern uint8_t vol_sld_icon[];
 extern uint8_t phones_icon[];
-extern uint8_t mute_icon[];
+extern uint8_t vol_mute_icon[];
 
 static uint16_t screen;
 static uint16_t btnOk;
@@ -75,7 +75,7 @@ uint16_t volume_overlay_init() {
 
   btnMute = gr2_add_button(1, 15, 1, 2, "", screen, &sda_sys_con);
 
-  gr2_set_str2(btnMute, mute_icon, &sda_sys_con);
+  gr2_set_str2(btnMute, vol_mute_icon, &sda_sys_con);
   gr2_set_x_offset(btnMute, 4, &sda_sys_con);
   gr2_set_y_offset(btnMute, 6, &sda_sys_con);
   gr2_set_ghost(btnMute, 1 - svpSGlobal.mute, &sda_sys_con);
