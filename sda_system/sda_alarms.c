@@ -80,8 +80,6 @@ void sdaPrintAlarms() {
     int32_t vid = getValNum((uint8_t *) "vid", maxId, &conffile);
     int32_t repeating = 0;
 
-    printf("orig time: %d\n", time);
-
     if (time == 0) {
       int32_t timeTmp = getValNum((uint8_t *) "ttime", maxId, &conffile);
       
