@@ -22,35 +22,103 @@ SOFTWARE.
 
 #include "settings.h"
 
+extern uint8_t vol_sld_icon[];
+extern uint8_t phones_icon[];
+extern uint8_t vol_mute_icon[];
+extern uint8_t haptic_icon[];
+
+uint8_t haptics_off[] = {
+    0x02, // Format descriptor
+    0x23, // img_width
+    0x1c, // img_height
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xfc, 0xff,
+    0x07, 0x00, 0xe0, 0xff, 0x3f, 0x00, 0x00, 0xff, 0xff, 0x01, 0x00, 0x38, 0x00, 0x0e, 0x00, 0xc0,
+    0x01, 0x70, 0x00, 0x00, 0x0e, 0x80, 0x03, 0x00, 0x70, 0x00, 0x1c, 0x00, 0x80, 0x03, 0xe0, 0x00,
+    0x00, 0x1c, 0x00, 0x07, 0x00, 0xe0, 0x00, 0x38, 0x00, 0x00, 0x07, 0xc0, 0x01, 0x00, 0x38, 0x00,
+    0x0e, 0x00, 0xc0, 0x01, 0x70, 0x00, 0x00, 0x0e, 0x80, 0x03, 0x00, 0x70, 0x00, 0x1c, 0x00, 0x80,
+    0x03, 0xe0, 0x00, 0x00, 0x1c, 0x00, 0x07, 0x00, 0xe0, 0x00, 0x38, 0x00, 0x00, 0xff, 0xff, 0x01,
+    0x00, 0xf8, 0xff, 0x0f, 0x00, 0xc0, 0xff, 0x7f, 0x00, 0x00, 0xce, 0x98, 0x03, 0x00, 0x70, 0xc6,
+    0x1c, 0x00, 0x80, 0xff, 0xff, 0x00, 0x00, 0xfc, 0xff, 0x07, 0x00,
+};
+
+static uint16_t btnSoundMute;
+static uint16_t btnHaptics;
+
+static void update_sliders() {
+  if (svpSGlobal.mute) {
+    gr2_set_str2(btnSoundMute, vol_mute_icon, &sda_sys_con);
+  } else {
+    gr2_set_str2(btnSoundMute, vol_sld_icon, &sda_sys_con);
+  }
+
+  if (svpSGlobal.haptics) {
+    gr2_set_str2(btnHaptics, haptic_icon, &sda_sys_con);
+  } else {
+    gr2_set_str2(btnHaptics, haptics_off, &sda_sys_con);
+  }
+}
+
 uint16_t sda_settings_notif_screen(uint8_t init) {
 
   // sound & notification settings
-  static uint16_t optSoundMute;
   uint16_t optNotifyScr;
+
+  static uint16_t btnVolume;
 
   if (init == 1) {
     // notifiacations screen
     optNotifyScr = gr2_add_screen(&sda_sys_con);
-    optSoundMute = gr2_add_checkbox(1, 1, 7, 2, SCR_SOUND_OFF, optNotifyScr, &sda_sys_con);
-
     gr2_set_yscroll(optNotifyScr, 16, &sda_sys_con);
-    gr2_set_value(optSoundMute, svpSGlobal.mute, &sda_sys_con);
+    gr2_set_cell_space_bottom(optNotifyScr, 4, &sda_sys_con);
+    gr2_set_y_cell(optNotifyScr, 36, &sda_sys_con);
 
+    uint8_t rel = gr2_get_relative_init(&sda_sys_con);
+    int16_t y = 1;
+
+    gr2_set_relative_init(1, &sda_sys_con);
+
+    gr2_add_text(3, y, 6, 1, SCR_SOUND_OFF, optNotifyScr, &sda_sys_con);
+    btnSoundMute = gr2_add_button(1, y, 2, 1, "", optNotifyScr, &sda_sys_con);
+    gr2_set_icon_pos(btnSoundMute, vol_sld_icon, GR2_ALIGN_CENTER, GR2_ALIGN_CENTER, &sda_sys_con);
+    y++;
+
+#ifdef SDA_FEATURE_NOTIF_VIBRO
+    gr2_add_text(3, y, 6, 1, SCR_NOTIF_HAPTICS, optNotifyScr, &sda_sys_con);
+    btnHaptics = gr2_add_button(1, y, 2, 1, "", optNotifyScr, &sda_sys_con);
+    gr2_set_icon_pos(btnHaptics, haptic_icon, GR2_ALIGN_CENTER, GR2_ALIGN_CENTER, &sda_sys_con);
+    y++;
+#endif
+
+    y++;
+    btnVolume = gr2_add_button(1, y, 7, 1, SCR_NOTIF_VOLUME, optNotifyScr, &sda_sys_con);
+    gr2_text_set_align(btnVolume, GR2_ALIGN_CENTER, &sda_sys_con);
+
+    gr2_set_relative_init(rel, &sda_sys_con);
     return optNotifyScr;
   }
 
   if (init == 2) {
-    if (svpSGlobal.mute) {
-      gr2_set_value(optSoundMute, 1, &sda_sys_con);
-    } else {
-      gr2_set_value(optSoundMute, 0, &sda_sys_con);
-    }
+    update_sliders();
     return 0;
   }
 
-  if (gr2_clicked(optSoundMute, &sda_sys_con)) {
-    sda_set_mute((uint8_t)gr2_get_value(optSoundMute, &sda_sys_con));
+  if (gr2_clicked(btnSoundMute, &sda_sys_con)) {
+    svpSGlobal.mute = 1 - svpSGlobal.mute;
+
+    sda_set_mute(svpSGlobal.mute);
     sda_store_mute_config();
+    update_sliders();
+  }
+
+  if (gr2_clicked(btnHaptics, &sda_sys_con)) {
+    svpSGlobal.haptics = 1 - svpSGlobal.haptics;
+
+    sda_set_haptics(svpSGlobal.haptics);
+    update_sliders();
+  }
+
+  if (gr2_clicked(btnVolume, &sda_sys_con)) {
+    volume_overlay_init();
   }
 
   return 0;
