@@ -51,11 +51,13 @@ static void update_sliders() {
     gr2_set_str2(btnSoundMute, vol_sld_icon, &sda_sys_con);
   }
 
+#ifdef SDA_FEATURE_NOTIF_VIBRO
   if (svpSGlobal.haptics) {
     gr2_set_str2(btnHaptics, haptic_icon, &sda_sys_con);
   } else {
     gr2_set_str2(btnHaptics, haptics_off, &sda_sys_con);
   }
+#endif
 }
 
 uint16_t sda_settings_notif_screen(uint8_t init) {
@@ -89,9 +91,11 @@ uint16_t sda_settings_notif_screen(uint8_t init) {
     y++;
 #endif
 
+#ifdef SDA_FEATURE_PCM_SOUND
     y++;
     btnVolume = gr2_add_button(1, y, 7, 1, SCR_NOTIF_VOLUME, optNotifyScr, &sda_sys_con);
     gr2_text_set_align(btnVolume, GR2_ALIGN_CENTER, &sda_sys_con);
+#endif
 
     gr2_set_relative_init(rel, &sda_sys_con);
     return optNotifyScr;
@@ -110,16 +114,20 @@ uint16_t sda_settings_notif_screen(uint8_t init) {
     update_sliders();
   }
 
+#ifdef SDA_FEATURE_NOTIF_VIBRO
   if (gr2_clicked(btnHaptics, &sda_sys_con)) {
     svpSGlobal.haptics = 1 - svpSGlobal.haptics;
 
     sda_set_haptics(svpSGlobal.haptics);
     update_sliders();
   }
+#endif
 
+#ifdef SDA_FEATURE_PCM_SOUND
   if (gr2_clicked(btnVolume, &sda_sys_con)) {
     volume_overlay_init();
   }
+#endif
 
   return 0;
 }
