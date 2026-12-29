@@ -136,11 +136,15 @@ svsConstType svsWrapConsts[] = {
   {"SERIAL_PORT",  SERIAL_PORT},
   {"USB_PORT",     USB_PORT},
 
-  {"ICON_NONE",    SDA_ICON_NONE},
-  {"ICON_BACK",    SDA_ICON_BACK},
-  {"ICON_FORWARD", SDA_ICON_FORWARD},
-  {"ICON_UP",      SDA_ICON_UP},
-  {"ICON_DOWN",    SDA_ICON_DOWN},
+  {"ICON_NONE",       SDA_ICON_NONE},
+  {"ICON_BACK",       SDA_ICON_BACK},
+  {"ICON_FORWARD",    SDA_ICON_FORWARD},
+  {"ICON_UP",         SDA_ICON_UP},
+  {"ICON_DOWN",       SDA_ICON_DOWN},
+  {"SDA_ICON_VOLUME", SDA_ICON_VOLUME},
+  {"SDA_ICON_MUTE",   SDA_ICON_MUTE},
+  {"SDA_ICON_PHONES", SDA_ICON_PHONES},
+  {"SDA_ICON_PWR",    SDA_ICON_PWR},
 
   {"end", 0}
 };

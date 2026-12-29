@@ -430,6 +430,10 @@ uint8_t sda_os_gui_wrapper(varRetVal *result, argStruct *argS, svsVM *s) {
   //#!| ICON_FORWARD | Forward arrow         |
   //#!| ICON_UP      | Up arrow              |
   //#!| ICON_DOWN    | Down arrow            |
+  //#!| ICON_VOLUME  | Volume up (speaker)   |
+  //#!| ICON_MUTE    | Mute (crossed speaker)|
+  //#!| ICON_PHONES  | Headhones             |
+  //#!| ICON_PWR     | Power button          |
   //#!
   //#!Hint: Unknown icons are drawn as ICON_NONE 
 

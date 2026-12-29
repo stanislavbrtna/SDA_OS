@@ -358,6 +358,10 @@ Return: [num] 1 - ok, 0 - Error
 | ICON_FORWARD | Forward arrow         |
 | ICON_UP      | Up arrow              |
 | ICON_DOWN    | Down arrow            |
+| ICON_VOLUME  | Volume up (speaker)   |
+| ICON_MUTE    | Mute (crossed speaker)|
+| ICON_PHONES  | Headhones             |
+| ICON_PWR     | Power button          |
 
 Hint: Unknown icons are drawn as ICON_NONE 
 ##### Add an os icon to a button 
