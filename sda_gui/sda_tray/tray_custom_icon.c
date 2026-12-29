@@ -158,7 +158,8 @@ int16_t sda_custom_icon_handle(int16_t x2, int16_t y1, int16_t w) {
   return w;
 }
 
-
+// TODO: when callback is an empty string, leave the event on the icon
+// then add get/set for icon_event, so os-based icons can be handled 
 void sda_custom_icon_handle_svm_events() {
   for(uint16_t i = 0; i < SDA_CUSTOM_ICONS; i++) {
     if (icons[i].valid == 1 && icons[i].event == EV_RELEASED && icons[i].pid != 0) {

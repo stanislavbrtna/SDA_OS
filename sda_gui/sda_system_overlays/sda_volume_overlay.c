@@ -24,10 +24,6 @@ SOFTWARE.
 
 extern gr2context sda_sys_con;
 
-extern uint8_t vol_sld_icon[];
-extern uint8_t phones_icon[];
-extern uint8_t vol_mute_icon[];
-
 static uint16_t screen;
 static uint16_t btnOk;
 static uint16_t sldMediaSpeaker;
@@ -59,7 +55,7 @@ uint16_t volume_overlay_init() {
   sldMediaPhones = gr2_add_slider_h(
       1, 5, 6, 2, MAX_VOLUME_SLIDER_VALUE, svpSGlobal.volumeHeadphones, screen, &sda_sys_con);
 
-  gr2_set_str2(sldMediaPhones, phones_icon, &sda_sys_con);
+  gr2_set_str2(sldMediaPhones, icon_phones, &sda_sys_con);
 
   gr2_add_text(1, 7, 7, 2, OVRL_SND_NOTIFICATIONS, screen, &sda_sys_con);
 
@@ -71,7 +67,7 @@ uint16_t volume_overlay_init() {
   sldNotififcationsPhones = gr2_add_slider_h(
       1, 12, 6, 2, MAX_VOLUME_SLIDER_VALUE, svpSGlobal.volumeHeadphonesNotif, screen, &sda_sys_con);
 
-  gr2_set_str2(sldNotififcationsPhones, phones_icon, &sda_sys_con);
+  gr2_set_str2(sldNotififcationsPhones, icon_phones, &sda_sys_con);
 
   btnMute = gr2_add_button(1, 15, 1, 2, "", screen, &sda_sys_con);
 
