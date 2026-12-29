@@ -44,18 +44,25 @@ uint8_t haptics_off[] = {
 static uint16_t btnSoundMute;
 static uint16_t btnHaptics;
 
+static uint16_t tSounds;
+static uint16_t tHaptics;
+
 static void update_sliders() {
   if (svpSGlobal.mute) {
     gr2_set_str2(btnSoundMute, vol_mute_icon, &sda_sys_con);
+    gr2_set_str(tSounds, SCR_SOUND_OFF, &sda_sys_con);
   } else {
     gr2_set_str2(btnSoundMute, vol_sld_icon, &sda_sys_con);
+    gr2_set_str(tSounds, SCR_SOUND_ON, &sda_sys_con);
   }
 
 #ifdef SDA_FEATURE_NOTIF_VIBRO
   if (svpSGlobal.haptics) {
     gr2_set_str2(btnHaptics, haptic_icon, &sda_sys_con);
+    gr2_set_str(tHaptics, SCR_NOTIF_HAPTICS_ON, &sda_sys_con);
   } else {
     gr2_set_str2(btnHaptics, haptics_off, &sda_sys_con);
+    gr2_set_str(tHaptics, SCR_NOTIF_HAPTICS_OFF, &sda_sys_con);
   }
 #endif
 }
@@ -79,13 +86,13 @@ uint16_t sda_settings_notif_screen(uint8_t init) {
 
     gr2_set_relative_init(1, &sda_sys_con);
 
-    gr2_add_text(3, y, 6, 1, SCR_SOUND_OFF, optNotifyScr, &sda_sys_con);
+    tSounds = gr2_add_text(3, y, 6, 1, SCR_SOUND_OFF, optNotifyScr, &sda_sys_con);
     btnSoundMute = gr2_add_button(1, y, 2, 1, "", optNotifyScr, &sda_sys_con);
     gr2_set_icon_pos(btnSoundMute, vol_sld_icon, GR2_ALIGN_CENTER, GR2_ALIGN_CENTER, &sda_sys_con);
     y++;
 
 #ifdef SDA_FEATURE_NOTIF_VIBRO
-    gr2_add_text(3, y, 6, 1, SCR_NOTIF_HAPTICS, optNotifyScr, &sda_sys_con);
+    tHaptics = gr2_add_text(3, y, 6, 1, SCR_NOTIF_HAPTICS_ON, optNotifyScr, &sda_sys_con);
     btnHaptics = gr2_add_button(1, y, 2, 1, "", optNotifyScr, &sda_sys_con);
     gr2_set_icon_pos(btnHaptics, haptic_icon, GR2_ALIGN_CENTER, GR2_ALIGN_CENTER, &sda_sys_con);
     y++;
@@ -97,6 +104,8 @@ uint16_t sda_settings_notif_screen(uint8_t init) {
     gr2_text_set_align(btnVolume, GR2_ALIGN_CENTER, &sda_sys_con);
 #endif
 
+    update_sliders();
+    
     gr2_set_relative_init(rel, &sda_sys_con);
     return optNotifyScr;
   }
