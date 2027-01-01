@@ -112,6 +112,10 @@ uint16_t sda_settings_notif_screen(uint8_t init) {
 
     sda_set_haptics(svpSGlobal.haptics);
     update_sliders();
+
+    if (svpSGlobal.haptics) {
+      svp_haptic_fb(50);
+    }
   }
 #endif
 
